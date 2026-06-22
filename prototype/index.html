@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent 智能体工作流平台</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">A</div>
+          <div>
+            <strong>AgentFlow</strong>
+            <span>智能体流水线</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="主导航">
+          <button class="nav-item active" data-view="dashboard">控制台</button>
+          <button class="nav-item" data-view="agents">Agent</button>
+          <button class="nav-item" data-view="workflows">工作流</button>
+          <button class="nav-item" data-view="runs">运行记录</button>
+          <button class="nav-item" data-view="docs">项目文档</button>
+        </nav>
+
+        <div class="sidebar-note">
+          <span>当前版本</span>
+          <strong>MVP 原型</strong>
+          <p>先跑通“创建 Agent -> 组合流程 -> 运行任务 -> 查看结果”的闭环。</p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Agent 工厂 / 工作流编排器</p>
+            <h1 id="page-title">控制台</h1>
+          </div>
+          <button class="primary-btn" id="quick-run-btn">运行默认工作流</button>
+        </header>
+
+        <section class="view active" id="dashboard">
+          <div class="metric-grid">
+            <article class="metric-card">
+              <span>Agent 模板</span>
+              <strong>4</strong>
+              <p>选题、脚本、审核、总结</p>
+            </article>
+            <article class="metric-card">
+              <span>可用 Agent</span>
+              <strong>6</strong>
+              <p>覆盖内容生产和项目协作</p>
+            </article>
+            <article class="metric-card">
+              <span>工作流</span>
+              <strong>3</strong>
+              <p>短视频、项目启动、资料整理</p>
+            </article>
+            <article class="metric-card">
+              <span>运行次数</span>
+              <strong id="run-count">12</strong>
+              <p>最近一次：短视频流水线</p>
+            </article>
+          </div>
+
+          <div class="two-column">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>默认流水线</h2>
+                  <p>输入目标后，系统按顺序调用每个 Agent。</p>
+                </div>
+                <span class="status-badge running">可运行</span>
+              </div>
+
+              <div class="pipeline">
+                <div class="pipeline-step">
+                  <span>01</span>
+                  <strong>选题 Agent</strong>
+                  <p>生成角度、标题和受众定位</p>
+                </div>
+                <div class="pipeline-step">
+                  <span>02</span>
+                  <strong>脚本 Agent</strong>
+                  <p>输出口播稿、分段和镜头建议</p>
+                </div>
+                <div class="pipeline-step">
+                  <span>03</span>
+                  <strong>审核 Agent</strong>
+                  <p>检查逻辑、节奏和风险</p>
+                </div>
+                <div class="pipeline-step">
+                  <span>04</span>
+                  <strong>总结 Agent</strong>
+                  <p>整合最终交付内容</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>运行一个任务</h2>
+                  <p>这是前端演示，点击后会模拟 Agent 逐步协作。</p>
+                </div>
+              </div>
+
+              <label class="field">
+                <span>任务标题</span>
+                <input id="task-title" value="AI Agent 工作流短视频" />
+              </label>
+              <label class="field">
+                <span>任务目标</span>
+                <textarea id="task-goal">做一条 60 秒短视频，讲清楚 Agent 工作流有什么用，目标用户是 AI 新手。</textarea>
+              </label>
+              <button class="primary-btn wide" id="run-btn">开始运行</button>
+            </section>
+          </div>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2>实时运行过程</h2>
+                <p>每一步输出会成为下一步输入。</p>
+              </div>
+              <span class="status-badge pending" id="run-status">等待运行</span>
+            </div>
+            <div class="run-log" id="run-log">
+              <div class="empty-state">点击“开始运行”后，这里会显示 Agent 协作过程。</div>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="agents">
+          <div class="section-grid">
+            <article class="agent-card">
+              <span class="card-kicker">内容生产</span>
+              <h2>选题 Agent</h2>
+              <p>根据目标用户和主题生成选题、标题、角度和推荐理由。</p>
+              <dl>
+                <div><dt>输入</dt><dd>主题、受众、平台</dd></div>
+                <div><dt>输出</dt><dd>3 个选题方向</dd></div>
+              </dl>
+            </article>
+            <article class="agent-card">
+              <span class="card-kicker">内容生产</span>
+              <h2>脚本 Agent</h2>
+              <p>把选题扩展成口播稿、分镜和内容结构。</p>
+              <dl>
+                <div><dt>输入</dt><dd>选题结果</dd></div>
+                <div><dt>输出</dt><dd>短视频脚本</dd></div>
+              </dl>
+            </article>
+            <article class="agent-card">
+              <span class="card-kicker">质量控制</span>
+              <h2>审核 Agent</h2>
+              <p>检查内容是否清晰、可信、可执行，并给出修改意见。</p>
+              <dl>
+                <div><dt>输入</dt><dd>脚本或方案</dd></div>
+                <div><dt>输出</dt><dd>问题清单</dd></div>
+              </dl>
+            </article>
+            <article class="agent-card">
+              <span class="card-kicker">项目协作</span>
+              <h2>项目经理 Agent</h2>
+              <p>把想法拆成需求、阶段、任务和验收标准。</p>
+              <dl>
+                <div><dt>输入</dt><dd>项目想法</dd></div>
+                <div><dt>输出</dt><dd>执行计划</dd></div>
+              </dl>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="workflows">
+          <div class="table-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>工作流列表</h2>
+                <p>第一版使用顺序执行，后续再扩展分支和并行。</p>
+              </div>
+              <button class="secondary-btn">新建工作流</button>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>名称</th>
+                  <th>步骤</th>
+                  <th>状态</th>
+                  <th>最近运行</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>短视频内容生产流水线</td>
+                  <td>选题 -> 脚本 -> 审核 -> 总结</td>
+                  <td><span class="status-badge completed">已配置</span></td>
+                  <td>今天 22:20</td>
+                </tr>
+                <tr>
+                  <td>项目启动流水线</td>
+                  <td>需求 -> 架构 -> 任务 -> 验收</td>
+                  <td><span class="status-badge completed">已配置</span></td>
+                  <td>昨天 18:40</td>
+                </tr>
+                <tr>
+                  <td>资料整理流水线</td>
+                  <td>提取 -> 分类 -> 摘要</td>
+                  <td><span class="status-badge pending">草稿</span></td>
+                  <td>未运行</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="view" id="runs">
+          <div class="table-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>运行记录</h2>
+                <p>每次运行都保存输入、输出、状态和错误。</p>
+              </div>
+            </div>
+            <div class="run-list" id="run-list">
+              <article class="run-item">
+                <div>
+                  <strong>AI Agent 工作流短视频</strong>
+                  <p>短视频内容生产流水线</p>
+                </div>
+                <span class="status-badge completed">completed</span>
+              </article>
+              <article class="run-item">
+                <div>
+                  <strong>智能体平台 MVP 规划</strong>
+                  <p>项目启动流水线</p>
+                </div>
+                <span class="status-badge completed">completed</span>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="docs">
+          <section class="panel doc-panel">
+            <h2>已经生成的项目规格文档</h2>
+            <p>这份文档可以发给其他 AI 编程工具，让它按规格开发完整 MVP。</p>
+            <a class="doc-link" href="agent-workflow-platform-spec.md">打开 agent-workflow-platform-spec.md</a>
+            <div class="doc-outline">
+              <span>包含内容</span>
+              <p>产品目标、MVP 范围、页面、数据模型、API、工作流引擎、验收清单、AI 开发提示词。</p>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

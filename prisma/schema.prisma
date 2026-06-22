@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model AgentTemplate {
+  id           String   @id @default(cuid())
+  name         String
+  description  String?
+  systemPrompt String
+  inputSchema  String?
+  outputSchema String?
+  constraints  String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  agents Agent[]
+}
+
+model Agent {
+  id              String   @id @default(cuid())
+  templateId      String?
+  name            String
+  role            String
+  goal            String
+  systemPrompt    String
+  inputSpec       String?
+  outputSpec      String?
+  forbiddenRules  String?
+  qualityCriteria String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  template      AgentTemplate? @relation(fields: [templateId], references: [id])
+  workflowSteps WorkflowStep[]
+  runSteps      RunStep[]
+}
+
+model Workflow {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  steps WorkflowStep[]
+  runs  Run[]
+}
+
+model WorkflowStep {
+  id          String   @id @default(cuid())
+  workflowId  String
+  agentId     String
+  name        String
+  description String?
+  order       Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  workflow Workflow @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  agent    Agent    @relation(fields: [agentId], references: [id])
+  runSteps RunStep[]
+}
+
+model Run {
+  id           String   @id @default(cuid())
+  workflowId   String
+  title        String
+  userGoal     String
+  userContext  String?
+  status       String   @default("pending")
+  finalOutput  String?
+  errorMessage String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  workflow Workflow  @relation(fields: [workflowId], references: [id])
+  steps    RunStep[]
+}
+
+model RunStep {
+  id             String   @id @default(cuid())
+  runId          String
+  workflowStepId String
+  agentId        String
+  order          Int
+  status         String   @default("pending")
+  input          String?
+  output         String?
+  errorMessage   String?
+  startedAt      DateTime?
+  finishedAt     DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  run          Run          @relation(fields: [runId], references: [id], onDelete: Cascade)
+  workflowStep WorkflowStep @relation(fields: [workflowStepId], references: [id])
+  agent        Agent        @relation(fields: [agentId], references: [id])
+}

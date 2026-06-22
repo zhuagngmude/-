@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background: #f5f7fb;
+  color: #172033;
+  font-family: Inter, "Microsoft YaHei", "PingFang SC", system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer components {
+  .card {
+    @apply border border-brand-line rounded-lg bg-white shadow-card;
+  }
+
+  .panel {
+    @apply card p-5;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand-blue px-4 py-2.5 font-bold text-white transition hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand-graySoft px-4 py-2.5 font-bold text-brand-text transition hover:bg-gray-300 disabled:opacity-60;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand-red px-4 py-2.5 font-bold text-white transition hover:bg-red-700 disabled:opacity-60;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-semibold text-brand-muted transition hover:bg-brand-graySoft hover:text-brand-text;
+  }
+
+  .input,
+  .textarea,
+  .select {
+    @apply w-full rounded-lg border border-brand-line bg-white px-3 py-2.5 text-brand-text outline-none transition focus:border-brand-blue focus:ring-2 focus:ring-blue-100;
+  }
+
+  .textarea {
+    @apply min-h-[120px] resize-y leading-relaxed;
+  }
+
+  .field-label {
+    @apply block text-sm font-bold text-brand-muted mb-1.5;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold whitespace-nowrap;
+  }
+
+  .status-pending {
+    @apply bg-brand-graySoft text-slate-600;
+  }
+
+  .status-running {
+    @apply bg-brand-blueSoft text-blue-700;
+  }
+
+  .status-completed {
+    @apply bg-brand-greenSoft text-brand-green;
+  }
+
+  .status-failed {
+    @apply bg-brand-redSoft text-brand-red;
+  }
+
+  .table-base {
+    @apply w-full border-collapse;
+  }
+
+  .table-base th,
+  .table-base td {
+    @apply px-2.5 py-3.5 border-b border-brand-line text-left align-top;
+  }
+
+  .table-base th {
+    @apply text-sm text-brand-muted;
+  }
+}
